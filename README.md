@@ -6,27 +6,25 @@ Hence, it can work properly when using Doom Emacs.
 
 ## Installation
 
-First, copy the files to `~/.doom.d/themes/` or
-`~/config/doom/themes/` depending on your local setup.
-
-If you are using Doom Emacs, add to your `config.el`:
+In Doom Emacs, add this recipe to `packages.el`.
 
 ```emacs-lisp
-(after! doom-themes
-  (load-theme 'doom-nano-light t))
+(package! doom-nano-themes
+  :recipe (:host github :repo "xiaolzha/doom-nano-themes" :files ("*-theme.el")))
 ```
 
-or
+Set `doom-theme` in `config.el` to either `doom-nano-light` or `doom-nano-dark`.
 
 ```emacs-lisp
-(after! doom-themes
-  (load-theme 'doom-nano-dark t))
+(setq doom-theme 'doom-nano-light)
 ```
 
-depending on the theme variant you like.
+Run `doom sync` and restart Emacs. Both variants will also appear in `M-x load-theme`.
 
-If you are not using Doom Emacs, just select the theme inside `use-package` call
-as mentioned in [doom-themes documentation](https://github.com/doomemacs/themes).
+For a manual Doom installation, copy the theme files into `$DOOMDIR/themes/` and
+use the same `doom-theme` setting. In plain Emacs, install
+[`doom-themes`](https://github.com/doomemacs/themes), put the Nano theme files in
+`custom-theme-directory`, and load a variant with `M-x load-theme`.
 
 ## Screenshot
 

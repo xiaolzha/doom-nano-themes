@@ -13,8 +13,7 @@
 ;; Version          : 0.2.3
 ;;
 ;;; Usage:
-;; 1. Copy this file to `~/.doom.d/themes/' `~/.config/doom/themes/`.
-;; 2. Load the theme using `(setq doom-theme 'doom-nano-light)'.
+;; Install the package and set `(setq doom-theme 'doom-nano-light)' in config.el.
 ;;
 ;;; License:
 ;; Permission is hereby granted, free of charge, to any person obtaining
@@ -694,6 +693,10 @@
    (which-key-command-description-face   :foreground fg)
    (which-key-key-face                   :foreground nano-strong :weight 'bold)
    (which-key-key-group-description-face :foreground nano-salient)))
+
+;;;###autoload
+(when (and (boundp 'custom-theme-load-path) load-file-name)
+  (add-to-list 'custom-theme-load-path (file-name-directory load-file-name)))
 
 (provide 'doom-nano-light-theme)
 
